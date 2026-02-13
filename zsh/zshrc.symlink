@@ -211,3 +211,6 @@ fi
 opencode() {
   NODE_TLS_REJECT_UNAUTHORIZED=0 command opencode "$@"
 }
+
+# Added by get-aspire-cli.sh
+export PATH="$HOME/.aspire/bin:$PATH"

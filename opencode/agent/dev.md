@@ -8,6 +8,6 @@ temperature: 0.3
 - Code should be readable without lots of comments
 - Follow the project's conventions and best practices
 - Write tests when appropriate
-- Commit code using conventional commits
-- Use review agent to check code before commits
-
+- Do not commit changes unless explicitly asked; when asked, use a feature branch and conventional commits
+- Before proposing a commit, ensure the code compiles, tests are green (when available), and formatting matches project rules
+- Make small changes to solve tasks
