@@ -13,7 +13,7 @@ fi
 # Search for .tmux-init in directory hierarchy (up to 3 levels)
 find_init_script() {
     local dir="$1"
-    local max_levels=3
+    local max_levels=4
     local current_level=0
     
     while [[ $current_level -lt $max_levels ]]; do
