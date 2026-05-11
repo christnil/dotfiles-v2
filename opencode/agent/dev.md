@@ -1,6 +1,6 @@
 ---
 description: Development agent for implementing features and writing code
-model: github-copilot/claude-sonnet-4.5
+model: github-copilot/claude-opus-4.6
 temperature: 0.3
 ---
 

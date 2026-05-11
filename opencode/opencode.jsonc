@@ -1,18 +1,37 @@
 {
 	"$schema": "https://opencode.ai/config.json",
+	"permission": {
+		"bash": {
+			"*": "ask",
+			"git *": "allow",
+			"rg *": "allow",
+			"grep *": "allow",
+			"fd *": "allow",
+			"ls *": "allow",
+			"dotnet *": "allow",
+			"npm run *": "allow"
+		},
+		"read": "allow",
+		"edit": "allow",
+		"external_directory": {
+			"*": "ask",
+			"~/w/*": "allow",
+			"~/p/*": "allow"
+		}
+	},
 	"provider": {},
-	"model": "github-copilot/claude-sonnet-4.5",
+	"model": "github-copilot/claude-opus-4.6",
 	"mcp": {
 		"mock-mcp": {
 			"type": "local",
 			// Or ["bun", "x", "my-mcp-command"]
 			"command": ["node", "/Users/cajg/w/mock-mcp/dist/index.js"],
-			"enabled": true
+			"enabled": false
 		},
 		"atlassian": {
 			"type": "local",
 			"command": ["npx", "-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"],
-			"enabled": true
+			"enabled": false
 		},
 		"metals": {
 			"type": "local",
@@ -22,7 +41,7 @@
 		"dx-docs": {
 			"type": "remote",
 			"url": "https://dx-docs.internt.svenskaspel.se/mcp",
-			"enabled": true
+			"enabled": false
 		},
 		"github": {
 			"type": "remote",
@@ -43,17 +62,17 @@
 			"enabled": true
 		}
 	},
-	"lsp": {
-		"scala": {
-			"command": ["metals"],
-			"extensions": [".scala", ".sc", ".sbt"]
-		}
-	},
-	"formatter": {
-		"scalafmt": {
-			"command": ["scalafmt", "--stdin"],
-			"extensions": [".scala", ".sc", ".sbt"]
-		}
-	}
+	//"lsp": {
+	//	"scala": {
+	//		"command": ["metals"],
+	//		"extensions": [".scala", ".sc", ".sbt"]
+	//	}
+	//},
+	//"formatter": {
+	//	"scalafmt": {
+	//		"command": ["scalafmt", "--stdin"],
+	//		"extensions": [".scala", ".sc", ".sbt"]
+	//	}
+	//}
 }
 

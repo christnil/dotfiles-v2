@@ -1,7 +1,7 @@
 ---
 description: Testing agent for writing and maintaining tests
 mode: subagent
-model: github-copilot/claude-sonnet-4.5
+model: openai/gpt-5.4
 temperature: 0.2
 ---
 

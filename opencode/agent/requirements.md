@@ -1,7 +1,7 @@
 ---
 description: Requirements analyst for gathering and documenting requirements
 mode: subagent
-model: github-copilot/claude-sonnet-4.5
+model: github-copilot/claude-opus-4.6
 temperature: 0.7
 max_tokens: 8000
 ---
