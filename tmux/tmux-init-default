@@ -6,15 +6,16 @@
 SESSION=$(tmux display-message -p '#S')
 SESSION_PATH=$(tmux display-message -p '#{pane_current_path}')
 
-# Rename first window to 'edit' and start nvim
-tmux rename-window -t $SESSION:1 'edit'
-tmux send-keys -t $SESSION:1 'nvim' C-m
+# Rename first window to 'code' and start opencode
+tmux rename-window -t $SESSION:1 'code'
+tmux send-keys -t $SESSION:1 'opencode' C-m
 
-# Create 'build' window
-tmux new-window -t $SESSION -n 'build' -c "$SESSION_PATH"
+# Create 'edit' window with nvim
+tmux new-window -t $SESSION -n 'edit' -c "$SESSION_PATH"
+tmux send-keys -t $SESSION:2 'nvim' C-m
 
-# Create 'git' window
-tmux new-window -t $SESSION -n 'git' -c "$SESSION_PATH"
+# Create 'shell' window
+tmux new-window -t $SESSION -n 'shell' -c "$SESSION_PATH"
 
 # Return to the first window
 tmux select-window -t $SESSION:1

@@ -21,6 +21,7 @@
 	},
 	"provider": {},
 	"model": "github-copilot/claude-opus-4.6",
+	"lsp": true,
 	"mcp": {
 		"mock-mcp": {
 			"type": "local",
