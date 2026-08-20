@@ -15,6 +15,8 @@ Apply this skill whenever you design, implement, review, or evolve:
 
 If the event is only used for internal reactive behavior inside one microservice, use these rules selectively and prioritize internal simplicity.
 
+For Titan implementation rules, use `titan-platform-conventions`, `titan-avro-schema-contract`, `titan-gcp-migration`, and `titan-data-product-lifecycle`.
+
 ## Rules
 
 1. **Use Data Products for external event exposure.**
