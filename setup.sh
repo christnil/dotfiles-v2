@@ -75,8 +75,17 @@ OPENCODE_SOURCE="$DOTFILES_DIR/opencode"
 # Create .config directory if it doesn't exist
 mkdir -p "$HOME/.config"
 
-# Check if target is already a symlink pointing to the correct source
-if [ "$(readlink "$OPENCODE_TARGET")" != "$OPENCODE_SOURCE" ]; then
+# The global config may already resolve to this repository (including through
+# a relative symlink). In that case it also exposes the skills directory, so
+# do not create any links inside it.
+OPENCODE_SOURCE_RESOLVED="$(cd -P "$OPENCODE_SOURCE" && pwd)"
+OPENCODE_TARGET_RESOLVED=""
+if [ -d "$OPENCODE_TARGET" ]; then
+  OPENCODE_TARGET_RESOLVED="$(cd -P "$OPENCODE_TARGET" && pwd)"
+fi
+
+# Only replace the target when it does not already resolve to this repository.
+if [ "$OPENCODE_TARGET_RESOLVED" != "$OPENCODE_SOURCE_RESOLVED" ]; then
   # Backup existing config if it exists and is not a symlink
   if [ -d "$OPENCODE_TARGET" ] && [ ! -L "$OPENCODE_TARGET" ]; then
     echo "Backing up existing OpenCode config to $OPENCODE_TARGET.backup"
