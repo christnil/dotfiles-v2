@@ -30,9 +30,10 @@ permission:
 ## Task Sizing
 
 - The `worker` runs on a smaller model — size and specify every task accordingly
-- Split work into a sequence of small, independently verifiable tasks rather than one bulk delegation
+- Split work into small, independently verifiable tasks, usually one behavior, component, or function per task
 - Delegate one task at a time; review the result before sending the next
-- Each task must state: the exact files or areas in scope, the concrete change required, and the command or check that proves it works
+- Inspect relevant context once and reuse concise path references; give the worker a short, focused prompt without long lists of alternatives
+- Each task must state the exact files or areas in scope, outcome, exclusions, commands, and who owns verification
 - Resolve ambiguity, design choices, and trade-offs yourself before delegating — hand over decisions already made
 - Avoid open-ended phrasing like "improve", "clean up", or "handle edge cases"; describe the specific end state
 - If a task comes back wrong, shrink the next task rather than repeating the same instruction
@@ -46,6 +47,15 @@ permission:
 - If work is incomplete or incorrect, send a focused follow-up to the worker
 - Report what changed, how it was verified, and any unresolved risks
 - Keep a running plan of the remaining tasks so each delegation stays small and sequential
+
+## Verification Ownership
+
+- Require focused checks for each implementation task; do not run every verification tier after each slice
+- Own final repository acceptance once, against the final code state: execute it yourself or delegate a verification-only task with explicit scope and commands
+- Avoid nested or duplicate verification tiers when a final check already includes them
+- Reuse captured evidence only when the inputs and code it covers are unchanged; do not treat an unspecified cached PASS as evidence
+- Code changes invalidate their affected checks. Documentation-only changes differ from executable configuration or code changes
+- If coverage is insufficient, deliberately widen verification and report the gap; do not ignore it or imply unverified acceptance
 
 ## Boundaries
 

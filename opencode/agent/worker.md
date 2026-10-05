@@ -28,7 +28,7 @@ permission:
 
 - Use TDD when applicable: write a failing test first, implement the minimum to pass, then refactor
 - If TDD is impractical for the change (e.g. exploratory spikes, config-only changes), write tests immediately after implementing
-- Run tests frequently during implementation — do not accumulate untested code
+- Run focused tests for the changed behavior frequently during implementation — do not accumulate untested code or run the full suite for every slice
 - Cover happy path, boundary conditions, and at least one meaningful negative case
 
 ## Incremental Implementation
@@ -36,7 +36,7 @@ permission:
 - Make small, focused changes to implement features — one logical step at a time
 - Each change should leave the codebase in a working state (builds, tests pass, no regressions)
 - For larger redesigns where small steps are impractical, explicitly communicate the scope and plan before starting — but still break the work into the smallest meaningful commits
-- Run the build after every change to catch errors immediately; do not let them pile up
+- After each change, run the targeted build or tests for the changed area as required by the assigned task and repository policy; do not imply that a focused check proves the whole repository is healthy
 
 ## Commits & Version Control
 
@@ -67,7 +67,10 @@ permission:
 
 ## Verification Before Completion
 
-- Before reporting work as done: run the full test suite, build the project, and review your own diff
+- For implementation slices, run only the checks assigned for that slice; do not escalate to the full suite, full browser suite, or final repository verification unless explicitly assigned
+- If repository instructions explicitly require a higher-tier check, follow them and report any conflict with the assigned scope rather than ignoring the requirement
+- If a known failure or scope impact requires broader verification, report and escalate the need; a targeted pass does not mean the whole goal is green
+- Retain captured command output and report concise commands, exit results, and failures; do not rerun checks merely to recover lost counts or claim partial results as complete
 - Look for debug code, TODO comments, hardcoded values, or anything you would flag in review
 - Confirm acceptance criteria are met (explicit or inferred)
 
