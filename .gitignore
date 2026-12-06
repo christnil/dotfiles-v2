@@ -16,3 +16,6 @@ __pycache__/
 # Keep locally installed licensed TWG materials out of commits
 /opencode/skills/twg/
 /opencode/skills/twg-*/
+
+# macOS
+.DS_Store
