@@ -27,6 +27,7 @@ local servers = {
   html = {},
   cssls = {},
   omnisharp = {}, -- C#
+  jdtls = {}, -- Java (metals only handles Scala/sbt)
 }
 
 -- Mason package names for everything above that mason should install,
@@ -34,7 +35,7 @@ local servers = {
 local mason_tools = {
   "lua-language-server", "vtsls", "basedpyright", "ruff", "yaml-language-server",
   "json-lsp", "bash-language-server", "marksman", "dockerfile-language-server",
-  "taplo", "html-lsp", "css-lsp", "omnisharp",
+  "taplo", "html-lsp", "css-lsp", "omnisharp", "jdtls",
   "stylua", "prettierd", "prettier", "shfmt", "shellcheck",
   "tree-sitter-cli",
 }
@@ -63,7 +64,7 @@ return {
           local tb = require("telescope.builtin")
           map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
           map("gd", tb.lsp_definitions, "[G]oto [D]efinition")
-          map("gr", tb.lsp_references, "[G]oto [R]eferences")
+          map("grr", tb.lsp_references, "[G]oto [R]eferences") -- grr, not gr: keeps nvim's grn/gra/gri/grt fast
           map("gI", tb.lsp_implementations, "[G]oto [I]mplementation")
           map("<leader>D", tb.lsp_type_definitions, "Type [D]efinition")
           map("<leader>ds", tb.lsp_document_symbols, "[D]ocument [S]ymbols")

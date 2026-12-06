@@ -56,6 +56,9 @@ opt.foldmethod = "manual"
 -- Keep signcolumn on by default
 vim.opt.signcolumn = "yes"
 
+-- Keep some context above/below the cursor
+opt.scrolloff = 8
+
 -- Decrease update time
 vim.opt.updatetime = 250
 

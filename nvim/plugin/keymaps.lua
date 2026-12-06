@@ -3,11 +3,7 @@ local k = vim.keycode
 local f = require("custom.f")
 -- local fn = f.fn
 
--- Basic movement keybinds, these make navigating splits easy for me
-set("n", "<c-j>", "<c-w><c-j>")
-set("n", "<c-k>", "<c-w><c-k>")
-set("n", "<c-l>", "<c-w><c-l>")
-set("n", "<c-h>", "<c-w><c-h>")
+-- <C-h/j/k/l> move between nvim splits AND tmux panes: see plugins/tmux-navigator.lua
 
 set("n", "<leader>x", "<cmd>.lua<CR>", { desc = "Execute the current line" })
 set("v", "<leader>x", ":lua<CR>", { desc = "Execute the current selection" })
@@ -43,7 +39,8 @@ set("n", "<M-j>", function()
   if vim.opt.diff:get() then
     vim.cmd([[normal! ]c]])
   else
-    vim.cmd([[m .+1<CR>==]])
+    vim.cmd("m .+1")
+    vim.cmd("normal! ==")
   end
 end)
 
@@ -51,12 +48,9 @@ set("n", "<M-k>", function()
   if vim.opt.diff:get() then
     vim.cmd([[normal! [c]])
   else
-    vim.cmd([[m .-2<CR>==]])
+    vim.cmd("m .-2")
+    vim.cmd("normal! ==")
   end
-end)
-
-set("n", "<space>tt", function()
-  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
 end)
 
 set("n", "j", function(...)
@@ -92,4 +86,4 @@ vim.keymap.set('n', '<leader><leader>qq', ':quit<CR>', { noremap = true, silent 
 vim.keymap.set('n', '<leader><leader>qa', ':qa<CR>', { noremap = true, silent = true, desc = 'Quit all files' })
 
 -- Meh + QF => Force quit all files
-vim.keymap.set('n', '<leader>qf', ':qa!<CR>', { noremap = true, silent = true, desc = 'Force quit all files' })
+vim.keymap.set('n', '<leader><leader>qf', ':qa!<CR>', { noremap = true, silent = true, desc = 'Force quit all files' })
