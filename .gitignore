@@ -4,6 +4,10 @@ opencode/.githubsecret
 # Tmux init scripts (should be local to projects, not committed)
 .tmux-init
 
+# Config backups
+*.bak
+*.bak.*
+
 # Keep local service configuration and Python artifacts out of commits
 /opencode/service.json
 __pycache__/
