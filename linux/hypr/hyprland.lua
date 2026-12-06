@@ -33,6 +33,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("mako")
+    hl.exec_cmd("command -v hyprsunset >/dev/null && hyprsunset")                    -- night light (schedule in hyprsunset.conf)
     hl.exec_cmd("command -v swayosd-server >/dev/null && swayosd-server")            -- volume/brightness OSD
     hl.exec_cmd("wl-paste --type text --watch cliphist store")                       -- clipboard history
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -198,7 +199,7 @@ local function toggle_agents() -- show/hide agents (herdr), starting Herdr first
     end
     hl.dispatch(hl.dsp.workspace.toggle_special("agents"))
 end
--- Every bind has a trailing comment: SUPER+K (hypr-keys) shows them as a cheat sheet.
+-- Every bind has a trailing comment: SUPER+/ (hypr-keys) shows them as a cheat sheet.
 
 -- Apps
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))      -- terminal (kitty)
