@@ -166,7 +166,7 @@ return {
         --    https://github.com/pmizio/typescript-tools.nvim
         --
         -- But for many setups, the LSP (`ts_ls`) will work just fine
-        -- ts_ls = {},
+        ts_ls = {},
         --
 
         lua_ls = {
@@ -186,7 +186,11 @@ return {
 
         omnisharp = {
           cmd = { "omnisharp", "--languageserver", "--hostPID", tostring(vim.fn.getpid()) },
-          root_dir = require('lspconfig.util').root_pattern("*.sln", "*.csproj", ".git"),
+          root_dir = function(bufnr, on_dir)
+            local fname = vim.api.nvim_buf_get_name(bufnr)
+            local root_dir = require('lspconfig.util').root_pattern('*.sln', '*.csproj', '.git')(fname)
+            if root_dir then on_dir(root_dir) end
+          end,
           filetypes = { 'csharp', 'cs' },
           capabilities = capabilities,
           settings = {
@@ -213,24 +217,20 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
+        'prettier', -- Used to format JavaScript, TypeScript, and JSON
       })
       vim.list_extend(ensure_installed, {
         'omnisharp', -- Used for C# development
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-      require('mason-lspconfig').setup {
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for ts_ls)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
-      }
+      -- Register each server before mason-lspconfig automatically enables installed servers.
+      for server_name, server in pairs(servers) do
+        server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
+        vim.lsp.config(server_name, server)
+      end
+
+      require('mason-lspconfig').setup {}
     end,
   },
 }

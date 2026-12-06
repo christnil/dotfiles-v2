@@ -39,8 +39,15 @@ opt.formatoptions:remove("o")
 opt.wrap = true
 opt.linebreak = true
 
+-- Keep existing tabs four columns wide. Insert spaces by default.
 opt.tabstop = 4
-opt.shiftwidth = 4
+opt.shiftwidth = 2
+opt.softtabstop = -1
+opt.expandtab = true
+
+-- Keep the current indentation and use brace-aware indentation as a fallback.
+opt.autoindent = true
+opt.cindent = true
 
 opt.more = false
 

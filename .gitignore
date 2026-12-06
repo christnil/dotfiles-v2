@@ -3,3 +3,12 @@ opencode/.githubsecret
 
 # Tmux init scripts (should be local to projects, not committed)
 .tmux-init
+
+# Keep local service configuration and Python artifacts out of commits
+/opencode/service.json
+__pycache__/
+*.pyc
+
+# Keep locally installed licensed TWG materials out of commits
+/opencode/skills/twg/
+/opencode/skills/twg-*/

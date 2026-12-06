@@ -1,19 +1,33 @@
 return {
-  { -- You can easily change to a different colorscheme.
-    -- Change the name of the colorscheme plugin below, and then
-    -- change the command in the config to whatever the name of that colorscheme is.
-    --
-    -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+  {
     'folke/tokyonight.nvim',
-    priority = 1000, -- Make sure to load this before all the other start plugins.
+    priority = 1000, -- Load the colorscheme before the other start plugins.
     init = function()
-      -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+      local function apply(theme)
+        vim.cmd.colorscheme(theme)
+        vim.cmd.hi 'Comment gui=none'
+      end
 
-      -- You can configure highlights by doing something like:
-      vim.cmd.hi 'Comment gui=none'
+      if vim.fn.has('macunix') == 0 then
+        apply('tokyonight-night')
+        return
+      end
+
+      local appearance_cmd = { '/usr/bin/defaults', 'read', '-g', 'AppleInterfaceStyle' }
+      local current_theme
+      local function update(result)
+        -- macOS omits AppleInterfaceStyle in light mode.
+        local theme = vim.trim(result.stdout or '') == 'Dark' and 'tokyonight-night' or 'tokyonight-day'
+        if theme ~= current_theme then
+          apply(theme)
+          current_theme = theme
+        end
+      end
+
+      update(vim.system(appearance_cmd, { text = true }):wait())
+      vim.fn.timer_start(30000, function()
+        vim.system(appearance_cmd, { text = true }, vim.schedule_wrap(update))
+      end, { ['repeat'] = -1 })
     end,
   },
 }
