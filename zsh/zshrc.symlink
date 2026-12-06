@@ -6,7 +6,7 @@ DOTFILES_ZSH="${${(%):-%x}:A:h}"
 
 # --- oh-my-zsh -------------------------------------------------------------
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
+ZSH_THEME=""   # starship draws the prompt
 plugins=(
 	git
 	zsh-autosuggestions
@@ -64,13 +64,37 @@ if command -v eza >/dev/null; then
   # eza only in a real terminal: with no path and a non-tty stdin, eza reads paths from
   # stdin and prints nothing, which breaks scripts/agents that run `ls`.
   unalias ls ll la 2>/dev/null   # oh-my-zsh defines these as aliases
-  function _eza { if [[ -t 0 && -t 1 ]]; then eza --group-directories-first "$@"; else command ls "$@"; fi }
-  function ls { _eza "$@" }
+  # (no leading underscore: tools that snapshot the shell, e.g. Claude Code, drop _functions)
+  function eza_ls { if [[ -t 0 && -t 1 ]]; then eza --group-directories-first "$@"; else command ls "$@"; fi }
+  function ls { eza_ls "$@" }
   function ll { if [[ -t 0 && -t 1 ]]; then eza -l --git --group-directories-first --icons=auto "$@"; else command ls -l "$@"; fi }
   function la { ll -a "$@" }
   alias lt='eza --tree --level=2 --icons=auto'
 fi
 command -v lazygit >/dev/null && alias lg='lazygit'
+
+# fzf: fd for file lists, bat/eza previews (Ctrl-T files, Alt-C dirs)
+if command -v fd >/dev/null; then
+  export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+fi
+export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-range :300 {} 2>/dev/null || cat {}'"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=auto {} 2>/dev/null || ls {}'"
+
+# atuin: searchable shell history (Ctrl-R, replaces fzf's). Up arrow stays normal.
+command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
+
+# yazi: `y` opens the file manager and cds to where you quit it
+if command -v yazi >/dev/null; then
+  function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+  }
+fi
 export BAT_THEME="Catppuccin Mocha"
 
 # --- per-OS and per-machine -----------------------------------------------
@@ -87,3 +111,10 @@ if ! command -v mise >/dev/null; then
   export SDKMAN_DIR="$HOME/.sdkman"
   [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 fi
+
+# Syntax highlighting must be sourced last (Arch package or Homebrew)
+for f in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+         /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [ -f "$f" ] && { source "$f"; break; }
+done
+unset f
